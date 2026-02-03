@@ -1,0 +1,19 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb_db
+    restart: always
+    ports:
+      - "4306:3306"
+    environment:
+      # Use the variable from Portainer UI
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      # Optional: Create a starter database and a non-root user
+      - MARIADB_DATABASE=${DB_NAME}
+      - MARIADB_USER=${DB_USER}
+      - MARIADB_PASSWORD=${DB_USER_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:
