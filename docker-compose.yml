@@ -12,7 +12,7 @@ services:
       - MARIADB_DATABASE=${DB_NAME}
       - MARIADB_USER=${DB_USER}
       - MARIADB_PASSWORD=${DB_USER_PASSWORD}
-      - MARIADB_ROOT_HOST='127.0.0.1'
+      - MARIADB_ROOT_HOST=%
     volumes:
       - mariadb_data:/var/lib/mysql
 
